@@ -4,9 +4,9 @@
 
 **"It says I have no orders, but I do."**
 You may be connected as a team member rather than the account owner. The connector links the
-account you use to sign in, not an account to which you have been granted access. Ask *"which
-account am I connected to?"* If it identifies your account rather than the store you manage,
-the account owner must connect their account.
+account you use to sign in. Ask *"which account am I connected to?"* If it identifies your
+account rather than the store you manage, ask it to list your accounts and switch to the
+seller that added you. Calls then run on that account within your team permissions.
 
 **"The numbers don't match my dashboard."**
 Check the reporting period and store. Specify the period, for example "1–31 October" rather

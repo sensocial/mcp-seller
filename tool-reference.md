@@ -1,10 +1,10 @@
 # Tool reference
 
-Tools shown by your client depend on the server version and your account permissions. Write tools that use confirmation preview the proposed change by default. Starting and confirming an artwork upload write on the first call.
+The connector serves 77 tools: 46 read-only and 31 that write. Tools shown by your client depend on the server version and your account permissions. 28 of the write tools use confirmation: called without it they preview the proposed change, and they apply it only when confirmation is set. The two artwork upload tools write on the first call, and switching account changes which account the session acts on, with no preview.
 
-Read-only tools advertise `readOnlyHint`. Write tools advertise `readOnlyHint: false` and indicate destructive actions with `destructiveHint`. Review previews in your client before applying changes.
+Read-only tools advertise `readOnlyHint`. Write tools advertise `readOnlyHint: false` and indicate destructive actions with `destructiveHint` (24 of the write tools). Review previews in your client before applying changes.
 
-Every tool is filtered server-side to the seller account authorised for the connection.
+Every tool is filtered server-side to the seller account the session is acting on: the account you signed in with, or, for a team member, the account chosen with **Switch seller account**.
 References to "your" data below mean data filtered by the backend, not by the assistant.
 
 ---
@@ -18,6 +18,9 @@ References to "your" data below mean data filtered by the backend, not by the as
 | Sales breakdown | Sales, orders and profit split by one dimension: country, device, store, product, or ads campaign, source or medium |
 | Campaign sales | Your best-selling campaigns for a window, and totals for every campaign whose title contains a keyword |
 | Campaign funnel by day | Views, add-to-carts, checkouts, orders, items and sales per day for up to 30 of your campaigns, so an ad set can be matched against the store day by day (up to 62 days per call; about the last 6 months) |
+| Promotion performance | How your promotions (discount codes, store-wide sales) performed in one window: orders, items, sales, profit, discount and average order value per promotion, and the share of paid orders that used a promotion |
+| Today's actions | What to do today, as on the dashboard: campaigns that are rising, campaigns with traffic but low conversion, shopping events with no promotion running, and seasons to prepare |
+| Upcoming shopping seasons | Seasons and holidays worth preparing for, from the dashboard Calendar: dates, when the preparation window opens, and design and selling ideas |
 | Contest SenPoints | Your points in the latest SenPrints contest, its reward tiers and how far the next tier is |
 
 > Your campaigns can be cross-listed on the marketplace and on stores you do not own. Those
@@ -59,12 +62,14 @@ an indicative base cost, and every blocking error or warning before anything is 
 | Search campaigns | Your campaigns, filtered by status, keyword, store, type or created date |
 | Get campaign | One campaign by id or slug, including its pricing and cost fields |
 | Preview a campaign for a country | What a buyer in one country sees: price and currency per variant, whether it can be bought there and why not, and the shipping methods and fees the checkout offers |
+| Get bulk campaign processes | Your Bulk Campaigns rows with their Process ID, status (pending, processing, completed, failed, stopped, duplicate) and the reason when one did not complete |
 | **Set campaign status** | **Writes.** Switches campaigns between active and inactive |
 | **Take campaigns off a collection or store** | **Writes.** Removes the listing links; the campaigns stay active and keep their URL |
 | **Create custom campaigns** | **Writes.** Up to 20 campaigns per call from your own mockup photos |
 | **Create all-over-print campaigns** | **Writes.** Up to 20 campaigns per call, one design printed over the whole product |
 | **Create regular campaigns** | **Writes.** Up to 20 campaigns per call, print designs placed on products the way the dashboard editor places them |
 | **Create an express template** | **Writes.** The product set (templates, prices, colors) that express campaigns sell |
+| **Create Custom Name campaigns** | **Writes.** Up to 10 per call from your Photoshop (PSD) file, with name text that buyers replace on the storefront. Only on accounts allowed it on the dashboard (beta) |
 | **Create express campaigns** | **Writes.** Up to 20 campaigns per call from one express template, one design each |
 | **Create Layerkit campaigns** | **Writes.** Create campaigns from your Layerkit templates for buyer personalization. |
 | **Edit campaigns** | **Writes.** Up to 20 per call: title, description, slug, collections, stores, end time and countdown, tracking pixels, marketplace listing and default product, as on the dashboard’s campaign edit page |
@@ -87,6 +92,25 @@ Only **Delete campaigns** removes a campaign, and only a draft or inactive one w
 | Search collections | Find your collections or read their campaigns, SEO and banners. |
 | **Manage collections** | **Writes.** Create, edit or remove a collection you own. |
 
+## AI image effects
+
+| Tool | What it does |
+|---|---|
+| Search AI image effects | Your AI image effects (the instruction that restyles the photo a buyer uploads to a Custom Personalized campaign), one effect in full, or the result of a test run. Only on accounts where AI image effects are enabled |
+| **Manage AI image effects** | **Writes.** Up to 10 per call: create, rename, rewrite the prompt, set reference images, run a test on a sample photo, or delete an effect. The buyer pays an AI fee per item. Only on accounts where AI image effects are enabled |
+
+An AI image effect restyles the photo a buyer uploads to an Image option of a Custom Personalized campaign. Deleting an effect stops campaign options that still use it from restyling buyer photos.
+
+## Product reviews
+
+| Tool | What it does |
+|---|---|
+| Search product reviews | Your product reviews, newest first, with where each came from (left by a customer or imported by you) and whether it can be edited |
+| **Add a product review** | **Writes.** Adds one review that a real customer gave elsewhere to one of your campaigns. In beta, on accounts that use their own payment gateway |
+| **Edit an imported product review** | **Writes.** Corrects one review you imported, such as a typo or a wrong country or variant. Reviews customers left after an order cannot be edited. In beta, on accounts that use their own payment gateway |
+
+No review can be deleted by the connector; hide it on the dashboard instead.
+
 ## Customers
 
 | Tool | What it returns |
@@ -107,13 +131,14 @@ Buyer credentials, payment-processor IDs and platform-wide totals are never retu
 | List store custom domains | The custom domains on your stores and their activation state |
 | Search team members | Members of your seller team, their role and which stores they may work on (account owner only) |
 | **Create a store** | **Writes.** Opens a new storefront on a SenPrints sub-domain |
-| **Update a store** | **Writes.** Tracking ids (Facebook, TikTok, Google, Pinterest, Snapchat, Bing, Reddit, Quora, Klaviyo), default currency, theme, logo and featured collection. The preview shows each field before and after |
+| **Update a store** | **Writes.** Tracking ids (Facebook pixel, TikTok, Google, Pinterest, Snapchat, Bing, Reddit, Quora, Klaviyo), default currency, theme, logo and featured collection. The preview shows each field before and after |
+| **Clear a store cache** | **Writes.** Clears the storefront cache of one of your stores, as the dashboard’s “Clear cache” does, so recent changes show without waiting. Changes no store data; at most once every 5 minutes per store |
 | **Add a custom domain to a store** | **Writes.** Attaches a domain you own and returns the DNS record to add; at most 5 per account per 24 hours |
 | Get store UI widgets | Read the banners, collection grids and other widgets on a store’s pages. |
 | **Set store UI widgets** | **Writes.** Replace the widget list of a store page. Widgets omitted from the list are removed. |
 | List payment gateways | Read the account’s existing Stripe and PayPal gateway configuration and the stores that use it. Gateway secrets are excluded. |
 
-Marketplace connection tokens are never included, and webhook URLs are removed. On server versions that expose payment gateway settings, eligible sellers can assign an existing Stripe or PayPal gateway to a store’s checkout. The connector does not return gateway secrets or initiate a checkout payment.
+The Facebook Conversions API token is not set or reported by the connector: set it on the dashboard. Marketplace connection tokens are never included, and webhook URLs are removed. On server versions that expose payment gateway settings, eligible sellers can assign an existing Stripe or PayPal gateway to a store’s checkout. The connector does not return gateway secrets or initiate a checkout payment.
 
 ## Money
 
@@ -151,11 +176,14 @@ so scripts and event handlers are removed from submitted content.
 |---|---|
 | Search SenPrints guides | Help center guides, seller policies and announcements matching your keywords |
 | Read a SenPrints guide | One article in full, with its link |
+| Read a SenPrints policy | A buyer-facing SenPrints policy in full or the paragraphs matching your words: shipping, return, terms of service, DMCA, privacy |
 
 ## Account
 
 | Tool | What it returns |
 |---|---|
 | Who am I | The seller id, email, name, currency and timezone this session is bound to |
+| List my seller accounts | The accounts you can work on in this session: your own, plus every seller that has added you as a team member, with your role there and which one is active |
+| **Switch seller account** | **Writes.** Changes which account this session acts on, without reconnecting. It has no preview. Every later call runs on that account within your team permissions there |
 
-Use this tool first if you have more than one SenPrints account.
+Use **Who am I** first if you have more than one SenPrints account. A team member can list the seller accounts that added them and switch the session to one; calls then run on that account within the member's team permissions.

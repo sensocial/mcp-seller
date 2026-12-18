@@ -47,6 +47,20 @@ average order value (AOV), visits and funnel steps between a visit and a paid or
 - *"Create a regular campaign with this design on a hoodie and a mug in my main store."*
 - *"Take these campaigns off the Summer collection."*
 
+## What should I do today?
+
+- *"What should I do today?"*
+- *"Which promotions performed best this month?"*
+- *"How many orders used the code SUMMER10?"*
+- *"Which season or holiday should I prepare for?"*
+
+## AI image effects
+
+- *"List my AI image effects."*
+- *"Create an effect that turns a pet photo into a watercolor portrait, and test it on this photo."*
+
+AI image effects are available on accounts where they are enabled. Changes preview by default.
+
 ## Orders and fulfillment
 
 - *"Which orders are waiting for a design?"*
@@ -58,6 +72,12 @@ average order value (AOV), visits and funnel steps between a visit and a paid or
 
 - *"Create a new store on the sub-domain mybrand."*
 - *"Connect shop.example.com to it, and tell me the DNS record to add."*
+- *"Clear the cache of my main store."*
+
+## Team accounts
+
+- *"Which accounts can I use?"*
+- *"Switch to the account of Maria's store."* — a team member's calls then run on that account, within their team permissions
 
 ## Storefront blog
 
@@ -92,7 +112,7 @@ wrong account.
 
 ## What it will not do
 
-- Show you another seller's data, platform totals, or anything staff-only.
+- Show you the data of a seller who has not added you to their team, platform totals, or anything staff-only.
 - Request a payout or transfer money.
 - Apply a confirmation-based write without confirmation set. Without confirmation, the tool returns a preview.
   With automatic client approval, confirmation can be supplied on the first call.

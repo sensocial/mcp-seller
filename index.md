@@ -38,9 +38,9 @@ The connector is a hosted MCP server operated by SenPrints at
 `https://api.senprints.com/mcp/seller`. You do not need to install or run software locally.
 Connect it as a remote service and sign in with your SenPrints seller credentials.
 
-Every request is filtered server-side by the seller ID authorised for the connection. The
+Every request is filtered server-side by the seller ID the session is acting on. The
 connector does not require a client-side account-filtering setting, and one seller's
-connection cannot access another seller's data.
+connection cannot access another seller's data unless that seller added you as a team member.
 
 ## What it is not
 

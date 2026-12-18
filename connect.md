@@ -82,7 +82,7 @@ SenPrints password.
 | "Too many requests" | You have gone over the per-minute limit. Wait a minute and continue. |
 | Token rejected immediately | The token expired (90 days) or was revoked. Generate a new one. |
 
-**Team members:** the connector links the account you use to sign in, not an account to which
-you have been granted team access. If you manage another seller's store as a team member, the
-connector shows your own account, which is usually empty. The account owner must connect their
-account.
+**Team members:** the connector starts on the account you use to sign in, which for a team
+member is usually empty. To manage another seller's store, ask the assistant *which accounts can I
+use?* and then to switch to the seller that added you. Calls then run on that account within your
+team permissions. The account owner does not need to connect their account.

@@ -118,16 +118,16 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
 <main class="content" id="main">
 <h1>Tool reference</h1>
 
-<p>Tools shown by your client depend on the server version and your account permissions. Write tools that use confirmation preview the proposed change by default. Starting and confirming an artwork upload write on the first call.</p>
+<p>The connector serves 77 tools: 46 read-only and 31 that write. Tools shown by your client depend on the server version and your account permissions. 28 of the write tools use confirmation: called without it they preview the proposed change, and they apply it only when confirmation is set. The two artwork upload tools write on the first call, and switching account changes which account the session acts on, with no preview.</p>
 
-<p>Read-only tools advertise <code>readOnlyHint</code>. Write tools advertise <code>readOnlyHint: false</code> and indicate destructive actions with <code>destructiveHint</code>. Review previews in your client before applying changes.</p>
+<p>Read-only tools advertise <code>readOnlyHint</code>. Write tools advertise <code>readOnlyHint: false</code> and indicate destructive actions with <code>destructiveHint</code> (24 of the write tools). Review previews in your client before applying changes.</p>
 
-<p>Every tool is filtered server-side to the seller account authorised for the connection.
+<p>Every tool is filtered server-side to the seller account the session is acting on: the account you signed in with, or, for a team member, the account chosen with <strong>Switch seller account</strong>.
 References to “your” data below mean data filtered by the backend, not by the assistant.</p>
 
 <hr>
 
-<h2 id="sales-analytics-6-tools-all-read">Sales &amp; analytics</h2>
+<h2 id="sales-analytics">Sales &amp; analytics</h2>
 
 <div class="tablewrap">
 <table>
@@ -138,6 +138,9 @@ References to “your” data below mean data filtered by the backend, not by th
 <tr><td>Sales breakdown</td><td>Sales, orders and profit split by one dimension: country, device, store, product, or ads campaign, source or medium</td></tr>
 <tr><td>Campaign sales</td><td>Your best-selling campaigns for a window, and totals for every campaign whose title contains a keyword</td></tr>
 <tr><td>Campaign funnel by day</td><td>Views, add-to-carts, checkouts, orders, items and sales per day for up to 30 of your campaigns, so an ad set can be matched against the store day by day (up to 62 days per call; about the last 6 months)</td></tr>
+<tr><td>Promotion performance</td><td>How your promotions (discount codes, store-wide sales) performed in one window: orders, items, sales, profit, discount and average order value per promotion, and the share of paid orders that used a promotion</td></tr>
+<tr><td>Today's actions</td><td>What to do today, as on the dashboard: campaigns that are rising, campaigns with traffic but low conversion, shopping events with no promotion running, and seasons to prepare</td></tr>
+<tr><td>Upcoming shopping seasons</td><td>Seasons and holidays worth preparing for, from the dashboard Calendar: dates, when the preparation window opens, and design and selling ideas</td></tr>
 <tr><td>Contest SenPoints</td><td>Your points in the latest SenPrints contest, its reward tiers and how far the next tier is</td></tr>
 </tbody>
 </table>
@@ -149,7 +152,7 @@ rows are combined in an anonymous <strong>“Other”</strong> bucket. Your figu
 other party’s store identity is not returned.</p>
 </blockquote>
 
-<h2 id="orders-9-tools-3-write">Orders</h2>
+<h2 id="orders">Orders</h2>
 
 <div class="tablewrap">
 <table>
@@ -171,7 +174,7 @@ other party’s store identity is not returned.</p>
 <p>The fulfillment-order preview resolves each line against the catalog and reports the variant,
 an indicative base cost, and every blocking error or warning before anything is created.</p>
 
-<h2 id="artwork-catalog-6-tools-2-write">Artwork &amp; catalog</h2>
+<h2 id="artwork-catalog">Artwork &amp; catalog</h2>
 
 <div class="tablewrap">
 <table>
@@ -187,7 +190,7 @@ an indicative base cost, and every blocking error or warning before anything is 
 </table>
 </div>
 
-<h2 id="campaigns-16-tools-13-write">Campaigns</h2>
+<h2 id="campaigns">Campaigns</h2>
 
 <div class="tablewrap">
 <table>
@@ -196,12 +199,14 @@ an indicative base cost, and every blocking error or warning before anything is 
 <tr><td>Search campaigns</td><td>Your campaigns, filtered by status, keyword, store, type or created date</td></tr>
 <tr><td>Get campaign</td><td>One campaign by id or slug, including its pricing and cost fields</td></tr>
 <tr><td>Preview a campaign for a country</td><td>What a buyer in one country sees: price and currency per variant, whether it can be bought there and why not, and the shipping methods and fees the checkout offers</td></tr>
+<tr><td>Get bulk campaign processes</td><td>Your Bulk Campaigns rows with their Process ID, status (pending, processing, completed, failed, stopped, duplicate) and the reason when one did not complete</td></tr>
 <tr class="w"><td><strong>Set campaign status</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Switches campaigns between active and inactive</td></tr>
 <tr class="w"><td><strong>Take campaigns off a collection or store</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Removes the listing links; the campaigns stay active and keep their URL</td></tr>
 <tr class="w"><td><strong>Create custom campaigns</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Up to 20 campaigns per call from your own mockup photos</td></tr>
 <tr class="w"><td><strong>Create all-over-print campaigns</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Up to 20 campaigns per call, one design printed over the whole product</td></tr>
 <tr class="w"><td><strong>Create regular campaigns</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Up to 20 campaigns per call, print designs placed on products the way the dashboard editor places them</td></tr>
 <tr class="w"><td><strong>Create an express template</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> The product set (templates, prices, colors) that express campaigns sell</td></tr>
+<tr class="w"><td><strong>Create Custom Name campaigns</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Up to 10 per call from your Photoshop (PSD) file, with name text that buyers replace on the storefront. Only on accounts allowed it on the dashboard (beta)</td></tr>
 <tr class="w"><td><strong>Create express campaigns</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Up to 20 campaigns per call from one express template, one design each</td></tr>
 <tr class="w"><td><strong>Create Layerkit campaigns</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Create campaigns from your Layerkit templates for buyer personalization.</td></tr>
 <tr class="w"><td><strong>Edit campaigns</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Up to 20 per call: title, description, slug, collections, stores, end time and countdown, tracking pixels, marketplace listing and default product, as on the dashboard’s campaign edit page</td></tr>
@@ -232,7 +237,36 @@ Only <strong>Delete campaigns</strong> removes a campaign, and only a draft or i
 </table>
 </div>
 
-<h2 id="customers-1-tool-read">Customers</h2>
+<h2 id="ai-image-effects">AI image effects</h2>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Search AI image effects</td><td>Your AI image effects (the instruction that restyles the photo a buyer uploads to a Custom Personalized campaign), one effect in full, or the result of a test run. Only on accounts where AI image effects are enabled</td></tr>
+<tr class="w"><td><strong>Manage AI image effects</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Up to 10 per call: create, rename, rewrite the prompt, set reference images, run a test on a sample photo, or delete an effect. The buyer pays an AI fee per item. Only on accounts where AI image effects are enabled</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>An AI image effect restyles the photo a buyer uploads to an Image option of a Custom Personalized campaign. Deleting an effect stops campaign options that still use it from restyling buyer photos.</p>
+
+<h2 id="product-reviews">Product reviews</h2>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Search product reviews</td><td>Your product reviews, newest first, with where each came from (left by a customer or imported by you) and whether it can be edited</td></tr>
+<tr class="w"><td><strong>Add a product review</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Adds one review that a real customer gave elsewhere to one of your campaigns. In beta, on accounts that use their own payment gateway</td></tr>
+<tr class="w"><td><strong>Edit an imported product review</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Corrects one review you imported, such as a typo or a wrong country or variant. Reviews customers left after an order cannot be edited. In beta, on accounts that use their own payment gateway</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>No review can be deleted by the connector; hide it on the dashboard instead.</p>
+
+<h2 id="customers">Customers</h2>
 
 <div class="tablewrap">
 <table>
@@ -248,7 +282,7 @@ phone, country, city, state, store, and the number and value of orders placed <s
 Buyer credentials, payment-processor IDs and platform-wide totals are never returned. See
 <a href="data-and-security">Data &amp; security</a>.</p>
 
-<h2 id="stores-team-7-tools-3-write">Stores &amp; team</h2>
+<h2 id="stores-team">Stores &amp; team</h2>
 
 <div class="tablewrap">
 <table>
@@ -259,7 +293,8 @@ Buyer credentials, payment-processor IDs and platform-wide totals are never retu
 <tr><td>List store custom domains</td><td>The custom domains on your stores and their activation state</td></tr>
 <tr><td>Search team members</td><td>Members of your seller team, their role and which stores they may work on (account owner only)</td></tr>
 <tr class="w"><td><strong>Create a store</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Opens a new storefront on a SenPrints sub-domain</td></tr>
-<tr class="w"><td><strong>Update a store</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Tracking ids (Facebook, TikTok, Google, Pinterest, Snapchat, Bing, Reddit, Quora, Klaviyo), default currency, theme, logo and featured collection. The preview shows each field before and after</td></tr>
+<tr class="w"><td><strong>Update a store</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Tracking ids (Facebook pixel, TikTok, Google, Pinterest, Snapchat, Bing, Reddit, Quora, Klaviyo), default currency, theme, logo and featured collection. The preview shows each field before and after</td></tr>
+<tr class="w"><td><strong>Clear a store cache</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Clears the storefront cache of one of your stores, as the dashboard’s “Clear cache” does, so recent changes show without waiting. Changes no store data; at most once every 5 minutes per store</td></tr>
 <tr class="w"><td><strong>Add a custom domain to a store</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Attaches a domain you own and returns the DNS record to add; at most 5 per account per 24 hours</td></tr>
 <tr><td>Get store UI widgets</td><td>Read the banners, collection grids and other widgets on a store’s pages.</td></tr>
 <tr class="w"><td><strong>Set store UI widgets</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Replace the widget list of a store page. Widgets omitted from the list are removed.</td></tr>
@@ -268,9 +303,9 @@ Buyer credentials, payment-processor IDs and platform-wide totals are never retu
 </table>
 </div>
 
-<p>Marketplace connection tokens are never included, and webhook URLs are removed. On server versions that expose payment gateway settings, eligible sellers can assign an existing Stripe or PayPal gateway to a store’s checkout. The connector does not return gateway secrets or initiate a checkout payment.</p>
+<p>The Facebook Conversions API token is not set or reported by the connector: set it on the dashboard. Marketplace connection tokens are never included, and webhook URLs are removed. On server versions that expose payment gateway settings, eligible sellers can assign an existing Stripe or PayPal gateway to a store’s checkout. The connector does not return gateway secrets or initiate a checkout payment.</p>
 
-<h2 id="money-5-tools-all-read">Money</h2>
+<h2 id="money">Money</h2>
 
 <div class="tablewrap">
 <table>
@@ -290,7 +325,7 @@ signatures and raw topup payloads are removed before a response is returned.</p>
 
 <p>The connector can read balances and payouts. Payout requests, transfers and payment for fulfillment orders are handled outside the connector. Approving an order’s designs can charge extra print costs to your SenPrints balance.</p>
 
-<h2 id="blog-seo-4-tools-1-writes">Blog &amp; SEO</h2>
+<h2 id="blog-seo">Blog &amp; SEO</h2>
 
 <div class="tablewrap">
 <table>
@@ -309,7 +344,7 @@ update a post, the resolved URL slug, target store, published state and body siz
 it retains the existing slug unless you provide a new one. All HTML is sanitised when saved,
 so scripts and event handlers are removed from submitted content.</p>
 
-<h2 id="help-center-2-tools-all-read">Help center</h2>
+<h2 id="help-center">Help center</h2>
 
 <div class="tablewrap">
 <table>
@@ -317,22 +352,25 @@ so scripts and event handlers are removed from submitted content.</p>
 <tbody>
 <tr><td>Search SenPrints guides</td><td>Help center guides, seller policies and announcements matching your keywords</td></tr>
 <tr><td>Read a SenPrints guide</td><td>One article in full, with its link</td></tr>
+<tr><td>Read a SenPrints policy</td><td>A buyer-facing SenPrints policy in full or the paragraphs matching your words: shipping, return, terms of service, DMCA, privacy</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2 id="account-1-tool-read">Account</h2>
+<h2 id="account">Account</h2>
 
 <div class="tablewrap">
 <table>
 <thead><tr><th>Tool</th><th>What it returns</th></tr></thead>
 <tbody>
 <tr><td>Who am I</td><td>The seller id, email, name, currency and timezone this session is bound to</td></tr>
+<tr><td>List my seller accounts</td><td>The accounts you can work on in this session: your own, plus every seller that has added you as a team member, with your role there and which one is active</td></tr>
+<tr class="w"><td><strong>Switch seller account</strong> <span class="pill write">Write</span></td><td><strong>Writes.</strong> Changes which account this session acts on, without reconnecting. It has no preview. Every later call runs on that account within your team permissions there</td></tr>
 </tbody>
 </table>
 </div>
 
-<p>Use this tool first if you have more than one SenPrints account.</p>
+<p>Use <strong>Who am I</strong> first if you have more than one SenPrints account. A team member can list the seller accounts that added them and switch the session to one; calls then run on that account within the member’s team permissions.</p>
 </main>
 
 <aside class="toc" aria-label="On this page">
