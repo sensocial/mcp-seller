@@ -24,7 +24,7 @@ after receipt.
 
 ## What data the connector can access
 
-Only data belonging to your own seller account:
+Only data belonging to the seller account the session acts on: your own, or for a team member, one that added you:
 
 | Category | Includes |
 |---|---|
